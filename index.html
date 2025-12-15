@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Desenvolvedor Web & Fanpages</title>
+    <meta name="description" content="Desenvolvedor especializado em Fanpages, Landing Pages e Sites de alta conversão.">
+    
+    <!-- Tailwind CSS (Via CDN para funcionamento imediato) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6', // Azul vibrante
+                        dark: '#0F172A',    // Azul noite profundo
+                        secondary: '#1E293B', // Azul noite médio
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações personalizadas */
+        .gradient-text {
+            background: linear-gradient(to right, #60A5FA, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(20px, -20px) scale(1.1); }
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Notificação Flutuante (Toast) -->
+    <div id="toast" class="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50 flex items-center gap-3">
+        <i class="fas fa-check-circle"></i>
+        <span>Mensagem enviada com sucesso!</span>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-40 bg-dark/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-white tracking-tighter">
+                        Souza<span class="text-primary">.Web</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Início</a>
+                        <a href="#servicos" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Serviços</a>
+                        <a href="#projetos" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Portfólio</a>
+                        <a href="#sobre" class="hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Sobre</a>
+                        <a href="#contato" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30">Contratar</a>
+                    </div>
+                </div>
+                <!-- Botão Mobile -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div class="md:hidden hidden bg-secondary border-b border-slate-700" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Início</a>
+                <a href="#servicos" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Serviços</a>
+                <a href="#projetos" onclick="toggleMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Portfólio</a>
+                <a href="#contato" onclick="toggleMenu()" class="text-primary font-bold block px-3 py-2 rounded-md text-base">Fale Comigo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Elementos de Fundo -->
+        <div class="blob bg-blue-600 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-purple-600 w-80 h-80 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-wider text-blue-400 uppercase bg-blue-500/10 rounded-full border border-blue-500/20">
+                    Disponível para Projetos Freelance
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
+                    Crio Experiências Digitais que <span class="gradient-text">Vendem</span>
+                </h1>
+                <p class="mt-4 text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Especialista no desenvolvimento de Fanpages, Landing Pages de alta conversão e Sites Institucionais modernos. Transformo visitantes em clientes.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contato" class="px-8 py-4 bg-primary text-white rounded-lg font-bold text-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2">
+                        Solicitar Orçamento <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#projetos" class="px-8 py-4 bg-slate-800 text-white rounded-lg font-bold text-lg hover:bg-slate-700 transition-all border border-slate-700 flex items-center justify-center gap-2">
+                        Ver Projetos <i class="fas fa-code text-sm"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="mt-20 pt-10 border-t border-slate-800/50">
+                <p class="text-center text-sm text-slate-500 mb-6 uppercase tracking-widest">Tecnologias que domino</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                    <i class="fab fa-html5 text-4xl hover:text-orange-500 transition-colors" title="HTML5"></i>
+                    <i class="fab fa-css3-alt text-4xl hover:text-blue-500 transition-colors" title="CSS3"></i>
+                    <i class="fab fa-js text-4xl hover:text-yellow-400 transition-colors" title="JavaScript"></i>
+                    <i class="fab fa-wordpress text-4xl hover:text-sky-700 transition-colors" title="WordPress"></i>
+                    <i class="fab fa-react text-4xl hover:text-cyan-400 transition-colors" title="React"></i>
+                    <i class="fas fa-mobile-alt text-4xl hover:text-purple-500 transition-colors" title="Design Responsivo"></i>
+                    
+                    <!-- Novas Tecnologias Adicionadas -->
+                    <i class="fab fa-github text-4xl hover:text-white transition-colors" title="GitHub"></i>
+                    <!-- Ícone aproximado para Vercel (Triângulo) -->
+                    <i class="fas fa-caret-up text-6xl hover:text-white transition-colors leading-3" title="Vercel"></i>
+                    <!-- Ícone para Gemini (Brilho/IA) -->
+                    <i class="fas fa-wand-magic-sparkles text-4xl hover:text-blue-300 transition-colors" title="Gemini AI"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">O que eu faço?</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Serviço 1 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-primary/50 transition-all card-hover group">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors text-primary">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Landing Pages</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Páginas focadas em conversão. Design estratégico para capturar leads e vender produtos, otimizadas para carregamento rápido.
+                    </p>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-primary/50 transition-all card-hover group">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-purple-500 group-hover:text-white transition-colors text-purple-400">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Sites Institucionais</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Apresente sua empresa com profissionalismo. Sites multipáginas, responsivos e com painel administrativo fácil de usar.
+                    </p>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-primary/50 transition-all card-hover group">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-green-500 group-hover:text-white transition-colors text-green-400">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Fanpages & Social</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Personalização avançada de fanpages, integração com lojas virtuais e criação de abas personalizadas para engajamento.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="projetos" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Projetos Recentes</h2>
+                    <p class="text-slate-400">Alguns dos trabalhos que desenvolvi com paixão.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projeto 1 (Atualizado para Cardápio) -->
+                <article class="bg-slate-800 rounded-xl overflow-hidden shadow-xl border border-slate-700 group cursor-pointer">
+                    <div class="h-48 bg-slate-700 relative overflow-hidden">
+                        <!-- Imagem do Cardápio -->
+                        <img src="https://i.imgur.com/ttSY5jT.png" alt="Cardápio Interativo" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="https://feijoadadoutora.vercel.app/" target="_blank" class="bg-white text-dark p-3 rounded-full hover:bg-primary hover:text-white transition-colors flex items-center justify-center" title="Ver Demo">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange-400 uppercase tracking-wider mb-2 block">Gastronomia</span>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Cardápio Interativo</h3>
+                        <p class="text-slate-400 text-sm mb-4">Cardápio digital para restaurantes com sistema de pedidos automático via WhatsApp.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">QR Code</span>
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">WhatsApp API</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 2 -->
+                <article class="bg-slate-800 rounded-xl overflow-hidden shadow-xl border border-slate-700 group cursor-pointer">
+                    <div class="h-48 bg-slate-700 relative overflow-hidden">
+                         <img src="https://i.imgur.com/2oQSvq0.png" alt="Landing Page Ebook" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="https://www.emmanuelemarculaadv.com.br/" target="_blank" class="bg-white text-dark p-3 rounded-full hover:bg-primary hover:text-white transition-colors flex items-center justify-center" title="Ver Demo">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-green-400 uppercase tracking-wider mb-2 block">Landing Page</span>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Ebook</h3>
+                        <p class="text-slate-400 text-sm mb-4">Página de captura de leads com alta taxa de conversão para infoprodutos.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">Copywriting</span>
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">CSS Grid</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 3 (Atualizado) -->
+                <article class="bg-slate-800 rounded-xl overflow-hidden shadow-xl border border-slate-700 group cursor-pointer">
+                    <div class="h-48 bg-slate-700 relative overflow-hidden">
+                         <img src="https://i.imgur.com/k0KPRX5.png" alt="Cartão de Visita Digital" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="https://www.emmanuelemarculaadv.fun/" target="_blank" class="bg-white text-dark p-3 rounded-full hover:bg-primary hover:text-white transition-colors flex items-center justify-center" title="Ver Demo">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-pink-400 uppercase tracking-wider mb-2 block">Digital</span>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Cartão de Visita</h3>
+                        <p class="text-slate-400 text-sm mb-4">Cartão interativo com links rápidos para WhatsApp, redes sociais e localização.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">HTML/CSS</span>
+                            <span class="px-2 py-1 bg-slate-700 text-xs text-slate-300 rounded">JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (Novo) -->
+    <section class="py-20 bg-secondary/30 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">O que dizem meus clientes</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 relative hover:-translate-y-2 transition-transform duration-300 shadow-lg">
+                    <i class="fas fa-quote-left text-4xl text-primary/20 absolute top-6 left-6"></i>
+                    <p class="text-slate-300 mb-6 mt-8 relative z-10 italic leading-relaxed">"A landing page criada pelo Souza.Web aumentou nossas vendas em 40% logo no primeiro mês. Trabalho incrível e entrega super rápida!"</p>
+                    <div class="flex items-center gap-4 border-t border-slate-700 pt-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-inner">RC</div>
+                        <div>
+                            <h4 class="text-white font-bold">Roberto Campos</h4>
+                            <p class="text-xs text-primary uppercase tracking-wide">E-commerce</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 relative hover:-translate-y-2 transition-transform duration-300 shadow-lg">
+                    <i class="fas fa-quote-left text-4xl text-primary/20 absolute top-6 left-6"></i>
+                    <p class="text-slate-300 mb-6 mt-8 relative z-10 italic leading-relaxed">"Minha Fanpage nunca esteve tão organizada e profissional. O engajamento com meus seguidores melhorou muito depois da reestruturação visual."</p>
+                    <div class="flex items-center gap-4 border-t border-slate-700 pt-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-inner">AL</div>
+                        <div>
+                            <h4 class="text-white font-bold">Ana Lima</h4>
+                            <p class="text-xs text-primary uppercase tracking-wide">Influenciadora Digital</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 relative hover:-translate-y-2 transition-transform duration-300 shadow-lg">
+                    <i class="fas fa-quote-left text-4xl text-primary/20 absolute top-6 left-6"></i>
+                    <p class="text-slate-300 mb-6 mt-8 relative z-10 italic leading-relaxed">"O site institucional ficou perfeito. Transmite exatamente a seriedade e o profissionalismo que nosso escritório precisava para atrair clientes de alto nível."</p>
+                    <div class="flex items-center gap-4 border-t border-slate-700 pt-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-inner">MS</div>
+                        <div>
+                            <h4 class="text-white font-bold">Marcos Silva</h4>
+                            <p class="text-xs text-primary uppercase tracking-wide">Advogado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="py-20 bg-secondary border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
+                    <!-- Foto Estática (Funcionalidade removida) -->
+                    <div class="relative w-full max-w-md mx-auto bg-slate-800 rounded-2xl overflow-hidden border-2 border-slate-700 flex items-center justify-center">
+                         <img src="https://i.imgur.com/t2mjGlQ.png" alt="Minha Foto" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Mais que código, entrego <span class="text-primary">resultados</span>.</h2>
+                    <p class="text-slate-400 mb-6 text-lg leading-relaxed">
+                        Olá! Sou um desenvolvedor apaixonado por web design e marketing digital. Entendo que um site não deve apenas ser bonito, ele precisa funcionar como uma ferramenta de negócios.
+                    </p>
+                    <p class="text-slate-400 mb-8 text-lg leading-relaxed">
+                        Meu foco é criar páginas rápidas, responsivas (que funcionam bem no celular) e otimizadas para SEO, garantindo que seu projeto seja encontrado e amado pelos seus clientes.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-3xl font-bold text-white">50+</h4>
+                            <p class="text-sm text-slate-500 uppercase tracking-wider">Projetos Entregues</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-bold text-white">100%</h4>
+                            <p class="text-sm text-slate-500 uppercase tracking-wider">Satisfação</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-slate-800/80 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-slate-700 shadow-2xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-white mb-4">Vamos trabalhar juntos?</h2>
+                    <p class="text-slate-400">Tem um projeto em mente? Preencha o formulário ou me chame no WhatsApp.</p>
+                </div>
+
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Seu Nome</label>
+                            <input type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="João Silva">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Seu Email</label>
+                            <input type="email" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="joao@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-2">Tipo de Projeto</label>
+                        <select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+                            <option>Selecione uma opção</option>
+                            <option>Landing Page</option>
+                            <option>Fanpage Facebook</option>
+                            <option>Site Institucional</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-2">Mensagem</label>
+                        <textarea rows="4" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Conte-me mais sobre o seu projeto..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-4 rounded-lg shadow-lg transform transition hover:-translate-y-1">
+                        Enviar Mensagem
+                    </button>
+                </form>
+
+                <div class="mt-10 pt-8 border-t border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Prefere WhatsApp?</p>
+                            <a href="https://wa.me/5587988489892" target="_blank" class="text-white font-medium hover:text-green-400 transition-colors">(87) 98848-9892</a>
+                        </div>
+                    </div>
+                     <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-500">
+                            <i class="far fa-envelope text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Envie um email</p>
+                            <a href="mailto:souzapetrolina15@hotmail.com" class="text-white font-medium hover:text-blue-400 transition-colors">souzapetrolina15@hotmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                     <span class="text-2xl font-bold text-white tracking-tighter">Souza<span class="text-primary">.Web</span></span>
+                     <p class="text-slate-500 mt-2 text-sm">Criando o futuro da web, um pixel de cada vez.</p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center">
+                <p class="text-slate-600 text-sm">&copy; 2024 Souza.Web. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Lógica do Menu Mobile
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Envio do Formulário para WhatsApp
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            // Captura os valores dos campos
+            // Nota: Como não coloquei IDs nos inputs anteriormente, estou pegando pela ordem ou tipo
+            const nome = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const tipo = this.querySelector('select').value;
+            const mensagem = this.querySelector('textarea').value;
+
+            // Cria a mensagem formatada para o WhatsApp
+            const texto = `Olá! Vim pelo seu portfólio.\n\n*Nome:* ${nome}\n*Email:* ${email}\n*Interesse:* ${tipo}\n*Mensagem:* ${mensagem}`;
+            
+            // Cria o link do WhatsApp (Número: 87 98848-9892)
+            const numeroWhatsApp = "5587988489892"; 
+            const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+
+            // Feedback visual de carregamento
+            btn.innerText = 'Redirecionando...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                // Abre o WhatsApp em uma nova aba
+                window.open(linkWhatsApp, '_blank');
+
+                // Resetar botão e formulário
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                this.reset();
+
+                // Mostrar Toast de sucesso
+                const toast = document.getElementById('toast');
+                toast.querySelector('span').innerText = 'Abrindo WhatsApp...';
+                toast.classList.remove('translate-x-full');
+                
+                // Esconder Toast após 3 segundos
+                setTimeout(() => {
+                    toast.classList.add('translate-x-full');
+                }, 3000);
+
+            }, 1000);
+        });
+
+        // Scroll suave para links internos (compatibilidade extra)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
